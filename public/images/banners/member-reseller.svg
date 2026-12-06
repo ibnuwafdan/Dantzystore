@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="1200" height="380">
+  <defs>
+    <linearGradient id="b3bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="50%" stop-color="#172033"/>
+      <stop offset="100%" stop-color="#2a240e"/>
+    </linearGradient>
+    <linearGradient id="gold3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#eab308"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="380" fill="url(#b3bg)"/>
+  <polygon points="780,0 1200,0 1200,380 640,380" fill="#38bdf8" fill-opacity="0.06"/>
+  <polygon points="920,0 1200,0 1200,290 830,380" fill="#facc15" fill-opacity="0.14"/>
+
+  <!-- Dantzy Store Logo Header -->
+  <g transform="translate(68, 56)">
+    <rect x="0" y="0" width="46" height="46" rx="10" fill="url(#gold3)"/>
+    <path d="M26 9L14 25h9l-2 12 13-16h-9l1-12z" fill="#111827"/>
+    <text x="58" y="22" font-family="system-ui, sans-serif" font-weight="900" font-size="20" fill="#ffffff">DANTZY<tspan fill="#facc15">STORE</tspan></text>
+    <rect x="58" y="30" width="175" height="20" rx="5" fill="#38bdf8" fill-opacity="0.16" stroke="#38bdf8" stroke-width="1"/>
+    <text x="145" y="44" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="10" fill="#7dd3fc" letter-spacing="1">PROGRAM RESELLER &amp; VIP</text>
+  </g>
+
+  <text x="68" y="176" font-family="system-ui, sans-serif" font-weight="900" font-size="50" fill="#ffffff">GABUNG <tspan fill="#facc15">MEMBER RESELLER</tspan></text>
+  <text x="68" y="222" font-family="system-ui, sans-serif" font-weight="600" font-size="21" fill="#e2e8f0">Harga Lebih Murah Hingga 4% • Deposit Saldo Tanpa Biaya Admin</text>
+  <text x="68" y="258" font-family="system-ui, sans-serif" font-weight="400" font-size="15" fill="#94a3b8">Daftar gratis, isi saldo dompet Dantzy, dan nikmati checkout 1 klik.</text>
+
+  <rect x="68" y="288" width="235" height="40" rx="10" fill="url(#gold3)"/>
+  <text x="185" y="313" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="14" fill="#111827">DAFTAR MEMBER GRATIS &#x2192;</text>
+
+  <!-- Right Side Tier Badges -->
+  <g transform="translate(835, 64)">
+    <rect x="0" y="0" width="295" height="252" rx="22" fill="#131824" stroke="#facc15" stroke-opacity="0.4" stroke-width="2"/>
+    <rect x="20" y="22" width="255" height="58" rx="12" fill="#1e293b"/>
+    <text x="36" y="47" font-family="system-ui, sans-serif" font-weight="800" font-size="14" fill="#ffffff">PUBLIC MEMBER</text>
+    <text x="36" y="66" font-family="system-ui, sans-serif" font-weight="500" font-size="11" fill="#94a3b8">Riwayat Pesanan &amp; Saldo</text>
+    <text x="260" y="57" text-anchor="end" font-family="system-ui, sans-serif" font-weight="800" font-size="13" fill="#38bdf8">GRATIS</text>
+
+    <rect x="20" y="94" width="255" height="58" rx="12" fill="#1e293b" stroke="#facc15" stroke-opacity="0.6" stroke-width="1.5"/>
+    <text x="36" y="119" font-family="system-ui, sans-serif" font-weight="800" font-size="14" fill="#facc15">RESELLER TIER</text>
+    <text x="36" y="138" font-family="system-ui, sans-serif" font-weight="500" font-size="11" fill="#cbd5e1">Cocok untuk Penjual Ulang</text>
+    <text x="260" y="129" text-anchor="end" font-family="system-ui, sans-serif" font-weight="800" font-size="13" fill="#facc15">-2% ALL</text>
+
+    <rect x="20" y="166" width="255" height="58" rx="12" fill="#2c240d" stroke="#facc15" stroke-width="2"/>
+    <text x="36" y="191" font-family="system-ui, sans-serif" font-weight="800" font-size="14" fill="#fde047">VIP PARTNER</text>
+    <text x="36" y="210" font-family="system-ui, sans-serif" font-weight="500" font-size="11" fill="#fef08a">Prioritas &amp; Diskon Maksimal</text>
+    <text x="260" y="201" text-anchor="end" font-family="system-ui, sans-serif" font-weight="800" font-size="13" fill="#fde047">-4% ALL</text>
+  </g>
+</svg>

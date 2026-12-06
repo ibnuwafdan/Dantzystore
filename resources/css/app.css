@@ -19,6 +19,7 @@
     --border-subtle: #CBD5E1;
     --text-primary: #0F172A;
     --text-muted: #475569;
+    --diag-stripe: rgba(217, 119, 6, 0.055);
     --card-shadow: 0 4px 14px -4px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.05);
 }
 
@@ -29,12 +30,21 @@ html.dark {
     --border-subtle: #32363F;
     --text-primary: #F4F4F5;
     --text-muted: #A1A1AA;
+    --diag-stripe: rgba(250, 204, 21, 0.045);
     --card-shadow: 0 6px 20px -6px rgba(0, 0, 0, 0.45);
 }
 
 @layer base {
     body {
         background-color: var(--bg-canvas);
+        background-image: repeating-linear-gradient(
+            -35deg,
+            transparent,
+            transparent 28px,
+            var(--diag-stripe) 28px,
+            var(--diag-stripe) 30px
+        );
+        background-attachment: fixed;
         color: var(--text-primary);
     }
 }
@@ -57,8 +67,8 @@ html.dark {
                 -35deg,
                 transparent,
                 transparent 28px,
-                rgba(234, 179, 8, 0.08) 28px,
-                rgba(234, 179, 8, 0.08) 30px
+                rgba(234, 179, 8, 0.09) 28px,
+                rgba(234, 179, 8, 0.09) 30px
             ),
             linear-gradient(135deg, rgba(250, 204, 21, 0.16) 0%, rgba(15, 23, 42, 0.04) 55%, rgba(234, 179, 8, 0.12) 100%);
         border-bottom: 2px solid var(--border-subtle);
@@ -70,8 +80,8 @@ html.dark {
                 -35deg,
                 transparent,
                 transparent 28px,
-                rgba(250, 204, 21, 0.06) 28px,
-                rgba(250, 204, 21, 0.06) 30px
+                rgba(250, 204, 21, 0.07) 28px,
+                rgba(250, 204, 21, 0.07) 30px
             ),
             linear-gradient(135deg, rgba(250, 204, 21, 0.08) 0%, rgba(20, 21, 24, 0.4) 60%, rgba(234, 179, 8, 0.07) 100%);
     }

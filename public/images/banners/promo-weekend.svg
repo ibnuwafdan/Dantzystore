@@ -1,16 +1,41 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="1200" height="380">
   <defs>
-    <linearGradient id="b2" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#18181b"/>
-      <stop offset="100%" stop-color="#3f2e05"/>
+    <linearGradient id="b2bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#14151b"/>
+      <stop offset="55%" stop-color="#271f09"/>
+      <stop offset="100%" stop-color="#422c05"/>
+    </linearGradient>
+    <linearGradient id="gold2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
     </linearGradient>
   </defs>
-  <rect width="1200" height="380" fill="url(#b2)"/>
-  <polygon points="0,300 480,380 0,380" fill="#facc15" fill-opacity="0.18"/>
-  <polygon points="880,0 1200,0 1200,380 740,380" fill="#facc15" fill-opacity="0.12"/>
-  <rect x="70" y="72" width="185" height="30" rx="6" fill="#27272a" stroke="#facc15" stroke-width="1.5"/>
-  <text x="162" y="92" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="13" fill="#facc15" letter-spacing="1.5">PROMO MINGGU INI</text>
-  <text x="70" y="165" font-family="system-ui, sans-serif" font-weight="900" font-size="52" fill="#ffffff">DISKON 10% TOP UP</text>
-  <text x="70" y="212" font-family="system-ui, sans-serif" font-weight="600" font-size="22" fill="#facc15">Gunakan Kode: DANTZY10 saat Checkout</text>
-  <text x="70" y="248" font-family="system-ui, sans-serif" font-weight="400" font-size="16" fill="#d4d4d8">Berlaku untuk Mobile Legends, Free Fire, PUBG Mobile, Genshin Impact, dan Valorant.</text>
+  <rect width="1200" height="380" fill="url(#b2bg)"/>
+  <polygon points="0,290 480,380 0,380" fill="#facc15" fill-opacity="0.16"/>
+  <polygon points="860,0 1200,0 1200,380 710,380" fill="#facc15" fill-opacity="0.11"/>
+
+  <!-- Dantzy Store Logo Header -->
+  <g transform="translate(68, 56)">
+    <rect x="0" y="0" width="46" height="46" rx="10" fill="url(#gold2)"/>
+    <path d="M26 9L14 25h9l-2 12 13-16h-9l1-12z" fill="#111827"/>
+    <text x="58" y="22" font-family="system-ui, sans-serif" font-weight="900" font-size="20" fill="#ffffff">DANTZY<tspan fill="#facc15">STORE</tspan></text>
+    <rect x="58" y="30" width="142" height="20" rx="5" fill="#facc15" fill-opacity="0.18" stroke="#facc15" stroke-width="1"/>
+    <text x="129" y="44" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="10" fill="#facc15" letter-spacing="1">PROMO MINGGU INI</text>
+  </g>
+
+  <text x="68" y="176" font-family="system-ui, sans-serif" font-weight="900" font-size="52" fill="#ffffff">DISKON 10% SEMUA GAME</text>
+  <text x="68" y="222" font-family="system-ui, sans-serif" font-weight="700" font-size="22" fill="#facc15">Kode Voucher: DANTZY10 atau HEMAT5K saat Checkout</text>
+  <text x="68" y="258" font-family="system-ui, sans-serif" font-weight="400" font-size="15" fill="#e4e4e7">Berlaku untuk Mobile Legends, Free Fire, PUBG Mobile, Genshin Impact, Valorant &amp; lainnya.</text>
+
+  <!-- Right Promo Ticket Visual -->
+  <g transform="translate(840, 74)">
+    <rect x="0" y="0" width="290" height="232" rx="22" fill="#18181b" stroke="#facc15" stroke-width="2.5"/>
+    <circle cx="0" cy="116" r="16" fill="#2b2109"/>
+    <circle cx="290" cy="116" r="16" fill="#3a2806"/>
+    <line x1="22" y1="116" x2="268" y2="116" stroke="#facc15" stroke-dasharray="6 6" stroke-opacity="0.45" stroke-width="2"/>
+    <text x="145" y="54" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="13" fill="#a1a1aa" letter-spacing="2">VOUCHER RESMI</text>
+    <text x="145" y="96" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="900" font-size="40" fill="#facc15">10% OFF</text>
+    <text x="145" y="160" text-anchor="middle" font-family="monospace" font-weight="900" font-size="26" fill="#ffffff" letter-spacing="2">DANTZY10</text>
+    <text x="145" y="196" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="12" fill="#34d399">Kuota Aktif • Klaim Langsung</text>
+  </g>
 </svg>

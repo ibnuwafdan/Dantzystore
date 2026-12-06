@@ -199,7 +199,7 @@ class DatabaseSeeder extends Seeder
                 'image' => '/images/games/hok.jpg',
                 'input_fields' => 'id_only',
                 'input_config' => ['id_label' => 'Player ID', 'id_placeholder' => 'Contoh: 987654321'],
-                'is_popular' => false,
+                'is_popular' => true,
                 'sort_order' => 7,
                 'products' => [
                     ['sku' => 'HOK-80', 'name' => '80 Tokens', 'cost' => 13000, 'margin' => 7.0],
@@ -221,6 +221,45 @@ class DatabaseSeeder extends Seeder
                     ['sku' => 'RBX-400', 'name' => '400 Robux', 'cost' => 65000, 'margin' => 7.0],
                     ['sku' => 'RBX-800', 'name' => '800 Robux', 'cost' => 130000, 'margin' => 6.5],
                     ['sku' => 'RBX-1700', 'name' => '1700 Robux', 'cost' => 260000, 'margin' => 6.0],
+                ],
+            ],
+            [
+                'slug' => 'honkai-star-rail',
+                'name' => 'Honkai: Star Rail',
+                'publisher' => 'HoYoverse',
+                'category' => 'RPG',
+                'image' => '/images/games/hsr.svg',
+                'input_fields' => 'id_zone',
+                'input_config' => [
+                    'id_label' => 'UID',
+                    'zone_label' => 'Server',
+                    'id_placeholder' => 'Contoh: 801234567',
+                    'zone_options' => ['Asia', 'America', 'Europe', 'TW, HK, MO'],
+                ],
+                'is_popular' => true,
+                'sort_order' => 9,
+                'products' => [
+                    ['sku' => 'HSR-PASS', 'name' => 'Express Supply Pass', 'cost' => 56000, 'margin' => 6.5],
+                    ['sku' => 'HSR-300', 'name' => '300 + 30 Oneiric Shards', 'cost' => 56000, 'margin' => 6.5],
+                    ['sku' => 'HSR-980', 'name' => '980 + 110 Oneiric Shards', 'cost' => 172000, 'margin' => 5.5],
+                    ['sku' => 'HSR-1980', 'name' => '1980 + 260 Oneiric Shards', 'cost' => 365000, 'margin' => 5.0],
+                ],
+            ],
+            [
+                'slug' => 'call-of-duty-mobile',
+                'name' => 'Call of Duty: Mobile',
+                'publisher' => 'Garena',
+                'category' => 'FPS',
+                'image' => '/images/games/codm.svg',
+                'input_fields' => 'id_only',
+                'input_config' => ['id_label' => 'OpenID', 'id_placeholder' => 'Contoh: 681234567890'],
+                'is_popular' => false,
+                'sort_order' => 10,
+                'products' => [
+                    ['sku' => 'CODM-62', 'name' => '62 CP', 'cost' => 9500, 'margin' => 7.0],
+                    ['sku' => 'CODM-310', 'name' => '310 CP', 'cost' => 47500, 'margin' => 6.0],
+                    ['sku' => 'CODM-620', 'name' => '620 CP', 'cost' => 95000, 'margin' => 5.5],
+                    ['sku' => 'CODM-1240', 'name' => '1240 CP', 'cost' => 190000, 'margin' => 5.0],
                 ],
             ],
         ];
@@ -291,6 +330,18 @@ class DatabaseSeeder extends Seeder
                 'is_popup' => false,
                 'is_active' => true,
                 'sort_order' => 2,
+            ]
+        );
+
+        Banner::query()->updateOrCreate(
+            ['title' => 'PROGRAM MEMBER & RESELLER'],
+            [
+                'subtitle' => 'Gabung menjadi member Dantzy Store untuk menikmati diskon tier hingga 4% dan bayar instan pakai Saldo.',
+                'image' => '/images/banners/member-reseller.svg',
+                'link' => '/daftar',
+                'is_popup' => false,
+                'is_active' => true,
+                'sort_order' => 3,
             ]
         );
 
@@ -422,6 +473,51 @@ class DatabaseSeeder extends Seeder
                 'paid_at' => now()->subMinutes(15),
                 'completed_at' => now()->subMinutes(14),
             ]);
+
+            // Populate realistic Leaderboard & Game Popularity transactions
+            $buyers = [
+                ['nick' => 'SultanNusantara', 'id' => '112233445', 'orders' => 6, 'sku_idx' => 7],
+                ['nick' => 'KageRyu#8821', 'id' => '223344556', 'orders' => 5, 'sku_idx' => 26],
+                ['nick' => 'AetherValkyrie', 'id' => '334455667', 'orders' => 4, 'sku_idx' => 22],
+                ['nick' => 'MikoChanID', 'id' => '445566778', 'orders' => 5, 'sku_idx' => 6],
+                ['nick' => 'BimaSakti99', 'id' => '556677889', 'orders' => 4, 'sku_idx' => 16],
+                ['nick' => 'ZexyGaming', 'id' => '667788990', 'orders' => 3, 'sku_idx' => 21],
+                ['nick' => 'RatuMalam', 'id' => '778899001', 'orders' => 4, 'sku_idx' => 10],
+                ['nick' => 'KuroNeko77', 'id' => '889900112', 'orders' => 3, 'sku_idx' => 34],
+                ['nick' => 'HanzProPlayer', 'id' => '990011223', 'orders' => 3, 'sku_idx' => 14],
+                ['nick' => 'ViperZero#ID', 'id' => '102030405', 'orders' => 2, 'sku_idx' => 29],
+            ];
+
+            $seq = 10;
+            foreach ($buyers as $bIdx => $b) {
+                $prod = $seededProducts[$b['sku_idx'] % count($seededProducts)];
+                for ($o = 0; $o < $b['orders']; $o++) {
+                    $seq++;
+                    $minutesAgo = ($bIdx * 40) + ($o * 15) + 30;
+                    Transaction::query()->create([
+                        'invoice_no' => 'INV' . now()->format('Ymd') . 'TOP' . str_pad((string) $seq, 3, '0', STR_PAD_LEFT),
+                        'user_id' => $bIdx === 0 ? $member->id : null,
+                        'game_id' => $prod->game_id,
+                        'product_id' => $prod->id,
+                        'supplier_id' => $prod->supplier_id,
+                        'target_id' => $b['id'],
+                        'nickname' => $b['nick'],
+                        'buyer_whatsapp' => '08120000' . str_pad((string) $seq, 4, '0', STR_PAD_LEFT),
+                        'cost_price' => $prod->cost_price,
+                        'sell_price' => $prod->sell_price,
+                        'payment_fee' => 1000,
+                        'discount_amount' => 0,
+                        'total' => $prod->sell_price + 1000,
+                        'status' => Transaction::STATUS_SUKSES,
+                        'payment_method' => ['QRIS', 'DANA', 'SALDO', 'BCAVA'][$seq % 4],
+                        'payment_ref' => 'PAY-' . $seq,
+                        'supplier_ref' => 'SUP-' . $seq,
+                        'expired_at' => now()->subMinutes($minutesAgo - 60),
+                        'paid_at' => now()->subMinutes($minutesAgo),
+                        'completed_at' => now()->subMinutes($minutesAgo - 1),
+                    ]);
+                }
+            }
 
             Review::query()->create([
                 'transaction_id' => $t1->id,

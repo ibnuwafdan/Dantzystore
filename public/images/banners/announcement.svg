@@ -1,21 +1,59 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="1200" height="380">
   <defs>
-    <linearGradient id="b1" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#141518"/>
-      <stop offset="55%" stop-color="#1f2128"/>
-      <stop offset="100%" stop-color="#2b2612"/>
+    <linearGradient id="b1bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#111318"/>
+      <stop offset="55%" stop-color="#1c1f26"/>
+      <stop offset="100%" stop-color="#2e250a"/>
     </linearGradient>
-    <pattern id="bgrid" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#facc15" stroke-opacity="0.06" stroke-width="1"/>
-    </pattern>
+    <linearGradient id="gold1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#eab308"/>
+    </linearGradient>
   </defs>
-  <rect width="1200" height="380" fill="url(#b1)"/>
-  <rect width="1200" height="380" fill="url(#bgrid)"/>
-  <polygon points="820,0 1200,0 1200,380 680,380" fill="#facc15" fill-opacity="0.09"/>
-  <polygon points="960,0 1200,0 1200,260 880,380" fill="#eab308" fill-opacity="0.16"/>
-  <rect x="70" y="72" width="195" height="30" rx="6" fill="#facc15"/>
-  <text x="167" y="92" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="13" fill="#111827" letter-spacing="1.5">DANTZY STORE OFFICIAL</text>
-  <text x="70" y="165" font-family="system-ui, sans-serif" font-weight="900" font-size="54" fill="#facc15" letter-spacing="1">TOP UP INSTAN 24 JAM</text>
-  <text x="70" y="212" font-family="system-ui, sans-serif" font-weight="600" font-size="22" fill="#f4f4f5">Proses Otomatis 1–5 Detik • Harga Reseller &amp; Member Lebih Hemat</text>
-  <text x="70" y="248" font-family="system-ui, sans-serif" font-weight="400" font-size="16" fill="#a1a1aa">Dukung QRIS, Virtual Account, E-Wallet, dan Saldo Akun dengan notifikasi WhatsApp real-time.</text>
+  <rect width="1200" height="380" fill="url(#b1bg)"/>
+  <!-- Tech angled shards -->
+  <polygon points="790,0 1200,0 1200,380 650,380" fill="#facc15" fill-opacity="0.08"/>
+  <polygon points="940,0 1200,0 1200,260 850,380" fill="#eab308" fill-opacity="0.16"/>
+  <polygon points="0,310 260,380 0,380" fill="#facc15" fill-opacity="0.14"/>
+  <!-- Shooting tech lines -->
+  <line x1="60" y1="40" x2="170" y2="40" stroke="#facc15" stroke-width="2" stroke-opacity="0.5"/>
+  <line x1="880" y1="55" x2="1140" y2="55" stroke="#facc15" stroke-width="1.5" stroke-opacity="0.35"/>
+
+  <!-- Dantzy Store Logo Emblem (Left) -->
+  <g transform="translate(68, 62)">
+    <rect x="0" y="0" width="52" height="52" rx="12" fill="url(#gold1)"/>
+    <path d="M29 10L15 28h10l-2 14 14-18H27l2-14z" fill="#111827"/>
+    <text x="66" y="25" font-family="system-ui, sans-serif" font-weight="900" font-size="22" fill="#ffffff" letter-spacing="0.5">DANTZY<tspan fill="#facc15">STORE</tspan></text>
+    <text x="66" y="45" font-family="system-ui, sans-serif" font-weight="600" font-size="12" fill="#a1a1aa" letter-spacing="1.2">OFFICIAL DIGITAL TOP UP</text>
+  </g>
+
+  <!-- Headline -->
+  <text x="68" y="182" font-family="system-ui, sans-serif" font-weight="900" font-size="52" fill="#facc15" letter-spacing="0.5">TOP UP INSTAN 24 JAM</text>
+  <text x="68" y="226" font-family="system-ui, sans-serif" font-weight="600" font-size="21" fill="#f4f4f5">Proses Otomatis 1–5 Detik • Harga Termurah Se-Indonesia</text>
+  <text x="68" y="262" font-family="system-ui, sans-serif" font-weight="400" font-size="15" fill="#a1a1aa">Mendukung QRIS, Virtual Account, E-Wallet, Gerai Retail &amp; Saldo Akun Member.</text>
+
+  <!-- Pill CTA -->
+  <rect x="68" y="288" width="210" height="40" rx="10" fill="url(#gold1)"/>
+  <text x="173" y="313" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="14" fill="#111827">TOP UP SEKARANG &#x2192;</text>
+
+  <!-- Right Side Visual: Stylized Mobile Checkout Card & Emblem -->
+  <g transform="translate(835, 58)">
+    <rect x="0" y="0" width="290" height="264" rx="22" fill="#181b22" stroke="#facc15" stroke-opacity="0.45" stroke-width="2"/>
+    <rect x="18" y="18" width="254" height="58" rx="12" fill="#232732"/>
+    <rect x="30" y="31" width="32" height="32" rx="8" fill="#facc15"/>
+    <path d="M48 37L40 48h6l-1 9 8-11h-6l1-9z" fill="#111827"/>
+    <text x="74" y="45" font-family="system-ui, sans-serif" font-weight="800" font-size="13" fill="#ffffff">Dantzy Store</text>
+    <text x="74" y="61" font-family="system-ui, sans-serif" font-weight="500" font-size="11" fill="#34d399">&#x2714; Terverifikasi Otomatis</text>
+
+    <rect x="18" y="90" width="254" height="44" rx="10" fill="#232732"/>
+    <text x="32" y="117" font-family="system-ui, sans-serif" font-weight="700" font-size="13" fill="#e4e4e7">86 Diamonds • MLBB</text>
+    <text x="256" y="117" text-anchor="end" font-family="system-ui, sans-serif" font-weight="800" font-size="13" fill="#facc15">Rp 20.400</text>
+
+    <rect x="18" y="146" width="254" height="44" rx="10" fill="#232732"/>
+    <text x="32" y="173" font-family="system-ui, sans-serif" font-weight="700" font-size="13" fill="#e4e4e7">Status Pengiriman</text>
+    <text x="256" y="173" text-anchor="end" font-family="system-ui, sans-serif" font-weight="800" font-size="13" fill="#34d399">SUKSES (2d)</text>
+
+    <rect x="18" y="204" width="254" height="40" rx="10" fill="#facc15"/>
+    <text x="145" y="229" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="13" fill="#111827">PROSES 24 JAM NONSTOP</text>
+  </g>
 </svg>

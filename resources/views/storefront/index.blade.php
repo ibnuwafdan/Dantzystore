@@ -11,7 +11,7 @@
                 <div id="banner-track" class="flex transition-transform duration-500 ease-out">
                     @foreach($banners as $banner)
                         <a href="{{ $banner->link ?: '#' }}" class="w-full shrink-0 relative block aspect-[16/6] sm:aspect-[16/5] max-h-[340px] bg-zinc-900">
-                            <img src="{{ $banner->image }}" alt="{{ $banner->title }}" class="w-full h-full object-cover">
+                            <img src="{{ $banner->image }}?v=2" alt="{{ $banner->title }}" class="w-full h-full object-cover">
                         </a>
                     @endforeach
                 </div>
@@ -23,6 +23,13 @@
                     <button type="button" id="banner-next" aria-label="Banner berikutnya" class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-zinc-950/75 border border-white/20 hover:bg-yellow-400 hover:text-zinc-950 text-white flex items-center justify-center transition cursor-pointer">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
                     </button>
+
+                    <!-- Slide Indicator Dots -->
+                    <div id="banner-dots" class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-2 px-3 py-1.5 rounded-full bg-zinc-950/60 backdrop-blur-xs">
+                        @foreach($banners as $bIdx => $b)
+                            <button type="button" data-slide="{{ $bIdx }}" aria-label="Slide {{ $bIdx + 1 }}" class="banner-dot h-2 rounded-full transition-all cursor-pointer {{ $bIdx === 0 ? 'w-6 bg-yellow-400' : 'w-2 bg-white/45 hover:bg-white/75' }}"></button>
+                        @endforeach
+                    </div>
                 @endif
             </section>
 
@@ -181,16 +188,25 @@
         if (!track) return;
         const slides = track.children.length;
         if (slides <= 1) return;
+        const dots = document.querySelectorAll('.banner-dot');
         let idx = 0;
 
         function go(n) {
             idx = (n + slides) % slides;
             track.style.transform = `translateX(-${idx * 100}%)`;
+            dots.forEach((d, i) => {
+                if (i === idx) {
+                    d.className = 'banner-dot h-2 w-6 rounded-full transition-all cursor-pointer bg-yellow-400';
+                } else {
+                    d.className = 'banner-dot h-2 w-2 rounded-full transition-all cursor-pointer bg-white/45 hover:bg-white/75';
+                }
+            });
         }
 
         document.getElementById('banner-prev')?.addEventListener('click', () => go(idx - 1));
         document.getElementById('banner-next')?.addEventListener('click', () => go(idx + 1));
-        setInterval(() => go(idx + 1), 6000);
+        dots.forEach(d => d.addEventListener('click', () => go(parseInt(d.dataset.slide || '0', 10))));
+        setInterval(() => go(idx + 1), 4500);
     })();
 </script>
 @endpush

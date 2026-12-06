@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+  <defs>
+    <linearGradient id="codbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#09090b"/>
+      <stop offset="55%" stop-color="#18181b"/>
+      <stop offset="100%" stop-color="#3b2606"/>
+    </linearGradient>
+    <radialGradient id="embers" cx="50%" cy="60%" r="55%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#09090b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#codbg)"/>
+  <rect width="600" height="800" fill="url(#embers)"/>
+  <!-- Diagonal Smoke & Tech Slashes -->
+  <polygon points="0,0 240,0 70,800 0,800" fill="#18181b" opacity="0.7"/>
+  <polygon points="440,0 600,0 600,360 320,800" fill="#facc15" opacity="0.09"/>
+  <!-- Tactical Crosshair -->
+  <circle cx="300" cy="390" r="175" fill="none" stroke="#facc15" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="18 10"/>
+  <circle cx="300" cy="390" r="130" fill="none" stroke="#f59e0b" stroke-opacity="0.5" stroke-width="1.5"/>
+  <line x1="90" y1="390" x2="510" y2="390" stroke="#facc15" stroke-opacity="0.2" stroke-width="1.5"/>
+  <line x1="300" y1="180" x2="300" y2="600" stroke="#facc15" stroke-opacity="0.2" stroke-width="1.5"/>
+  <!-- Tactical Ghost Soldier Silhouette -->
+  <g transform="translate(150, 210)">
+    <!-- Shoulders & Vest -->
+    <path d="M50,240 L105,195 L195,195 L250,240 L275,410 L25,410 Z" fill="#111317" stroke="#facc15" stroke-opacity="0.4" stroke-width="2"/>
+    <!-- Helmet / Hood -->
+    <path d="M95,105 C95,52 205,52 205,105 L212,178 L150,210 L88,178 Z" fill="#0c0e12" stroke="#52525b" stroke-width="2"/>
+    <!-- Skull-style Tactical Mask -->
+    <path d="M114,132 L186,132 L180,185 L150,202 L120,185 Z" fill="#e4e4e7"/>
+    <path d="M126,144 L144,148 L138,162 L124,158 Z" fill="#09090b"/>
+    <path d="M174,144 L156,148 L162,162 L176,158 Z" fill="#09090b"/>
+    <rect x="135" y="176" width="6" height="14" fill="#09090b"/>
+    <rect x="147" y="176" width="6" height="14" fill="#09090b"/>
+    <rect x="159" y="176" width="6" height="14" fill="#09090b"/>
+    <!-- Glowing Tactical Headset Visor -->
+    <rect x="115" y="106" width="70" height="14" rx="4" fill="#facc15"/>
+  </g>
+  <!-- Title Banner -->
+  <text x="300" y="95" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="900" font-size="36" fill="#ffffff" letter-spacing="1.5">CALL OF DUTY</text>
+  <text x="300" y="136" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="24" fill="#facc15" letter-spacing="5">MOBILE</text>
+</svg>
