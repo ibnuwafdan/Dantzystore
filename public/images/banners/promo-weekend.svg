@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="1200" height="380">
+  <defs>
+    <linearGradient id="b2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#18181b"/>
+      <stop offset="100%" stop-color="#3f2e05"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="380" fill="url(#b2)"/>
+  <polygon points="0,300 480,380 0,380" fill="#facc15" fill-opacity="0.18"/>
+  <polygon points="880,0 1200,0 1200,380 740,380" fill="#facc15" fill-opacity="0.12"/>
+  <rect x="70" y="72" width="185" height="30" rx="6" fill="#27272a" stroke="#facc15" stroke-width="1.5"/>
+  <text x="162" y="92" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="13" fill="#facc15" letter-spacing="1.5">PROMO MINGGU INI</text>
+  <text x="70" y="165" font-family="system-ui, sans-serif" font-weight="900" font-size="52" fill="#ffffff">DISKON 10% TOP UP</text>
+  <text x="70" y="212" font-family="system-ui, sans-serif" font-weight="600" font-size="22" fill="#facc15">Gunakan Kode: DANTZY10 saat Checkout</text>
+  <text x="70" y="248" font-family="system-ui, sans-serif" font-weight="400" font-size="16" fill="#d4d4d8">Berlaku untuk Mobile Legends, Free Fire, PUBG Mobile, Genshin Impact, dan Valorant.</text>
+</svg>

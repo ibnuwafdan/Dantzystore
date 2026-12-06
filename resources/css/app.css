@@ -1,0 +1,100 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+    --color-brand-400: #FACC15;
+    --color-brand-500: #EAB308;
+    --color-brand-600: #CA8A04;
+}
+
+:root {
+    --bg-canvas: #ECEFF4;
+    --bg-surface: #FFFFFF;
+    --bg-elevated: #F4F6FA;
+    --border-subtle: #CBD5E1;
+    --text-primary: #0F172A;
+    --text-muted: #475569;
+    --card-shadow: 0 4px 14px -4px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.05);
+}
+
+html.dark {
+    --bg-canvas: #141518;
+    --bg-surface: #1E2025;
+    --bg-elevated: #262930;
+    --border-subtle: #32363F;
+    --text-primary: #F4F4F5;
+    --text-muted: #A1A1AA;
+    --card-shadow: 0 6px 20px -6px rgba(0, 0, 0, 0.45);
+}
+
+@layer base {
+    body {
+        background-color: var(--bg-canvas);
+        color: var(--text-primary);
+    }
+}
+
+@layer components {
+    .surface-card {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        box-shadow: var(--card-shadow);
+    }
+
+    .elevated-card {
+        background-color: var(--bg-elevated);
+        border: 1.5px solid var(--border-subtle);
+    }
+
+    .hero-backdrop {
+        background:
+            repeating-linear-gradient(
+                -35deg,
+                transparent,
+                transparent 28px,
+                rgba(234, 179, 8, 0.08) 28px,
+                rgba(234, 179, 8, 0.08) 30px
+            ),
+            linear-gradient(135deg, rgba(250, 204, 21, 0.16) 0%, rgba(15, 23, 42, 0.04) 55%, rgba(234, 179, 8, 0.12) 100%);
+        border-bottom: 2px solid var(--border-subtle);
+    }
+
+    html.dark .hero-backdrop {
+        background:
+            repeating-linear-gradient(
+                -35deg,
+                transparent,
+                transparent 28px,
+                rgba(250, 204, 21, 0.06) 28px,
+                rgba(250, 204, 21, 0.06) 30px
+            ),
+            linear-gradient(135deg, rgba(250, 204, 21, 0.08) 0%, rgba(20, 21, 24, 0.4) 60%, rgba(234, 179, 8, 0.07) 100%);
+    }
+
+    .game-card-bar {
+        clip-path: polygon(0 18%, 100% 0, 100% 100%, 0 100%);
+    }
+}
+
+/* Explicit selected state for radio cards */
+input.peer:checked + .selectable-card {
+    border-color: #D97706;
+    background-color: #FEF3C7;
+    box-shadow: 0 0 0 2px #F59E0B;
+}
+
+html.dark input.peer:checked + .selectable-card {
+    border-color: #FACC15;
+    background-color: rgba(250, 204, 21, 0.14);
+    box-shadow: 0 0 0 2px #FACC15;
+}
+
+input.peer:checked + .selectable-card .selected-check {
+    opacity: 1;
+    transform: scale(1);
+}
