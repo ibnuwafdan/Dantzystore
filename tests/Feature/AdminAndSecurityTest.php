@@ -78,11 +78,16 @@ class AdminAndSecurityTest extends TestCase
 
     public function test_simulator_is_gated_by_demo_mode(): void
     {
+        $admin = User::query()->where('email', 'admin@dantzystore.test')->firstOrFail();
+
         config(['topup.is_demo' => true]);
-        $this->get('/simulator')->assertStatus(200);
+        // Guest cannot access internal simulator
+        $this->get('/simulator')->assertRedirect('/admin/login');
+        // Authenticated admin can access in demo mode
+        $this->actingAs($admin)->get('/simulator')->assertStatus(200);
 
         config(['topup.is_demo' => false]);
-        $this->get('/simulator')->assertStatus(404);
+        $this->actingAs($admin)->get('/simulator')->assertStatus(404);
     }
 
     public function test_reports_csv_export_works(): void

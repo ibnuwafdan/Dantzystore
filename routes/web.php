@@ -50,8 +50,8 @@ Route::get('/api/invoice/{invoiceNo}/status', [StorefrontController::class, 'inv
 // External Payment Gateway Callback (CSRF excluded in bootstrap/app.php)
 Route::post('/api/callbacks/payment', [CallbackController::class, 'payment'])->name('api.callbacks.payment');
 
-// Internal Demo Simulator (active only when APP_MODE=demo)
-Route::middleware(['demo'])->prefix('simulator')->name('simulator.')->group(function () {
+// Internal Demo Simulator (active only when APP_MODE=demo and authenticated as admin/operator)
+Route::middleware(['demo', 'admin'])->prefix('simulator')->name('simulator.')->group(function () {
     Route::get('/', [SimulatorController::class, 'index'])->name('index');
     Route::post('/trigger', [SimulatorController::class, 'trigger'])->name('trigger');
 });

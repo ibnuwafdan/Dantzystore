@@ -15,17 +15,25 @@ use App\Models\Transaction;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 
 class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        $isLocalOrTesting = app()->environment(['local', 'testing']);
+        $adminEmail = env('SEED_ADMIN_EMAIL') ?: 'admin@dantzystore.test';
+        $adminPassword = env('SEED_ADMIN_PASSWORD') ?: ($isLocalOrTesting ? 'password' : Str::random(24));
+        $operatorEmail = env('SEED_OPERATOR_EMAIL') ?: 'operator@dantzystore.test';
+        $operatorPassword = env('SEED_OPERATOR_PASSWORD') ?: ($isLocalOrTesting ? 'password' : Str::random(24));
+        $memberPassword = env('SEED_MEMBER_PASSWORD') ?: ($isLocalOrTesting ? 'password' : Str::random(24));
+
         // 1. Users (Admin, Operator, Demo Member)
         User::query()->updateOrCreate(
-            ['email' => 'admin@dantzystore.test'],
+            ['email' => $adminEmail],
             [
                 'name' => 'Super Admin Dantzy',
-                'password' => Hash::make('password'),
+                'password' => Hash::make($adminPassword),
                 'role' => 'admin',
                 'tier' => 'vip',
                 'balance' => 0,
@@ -33,10 +41,10 @@ class DatabaseSeeder extends Seeder
         );
 
         User::query()->updateOrCreate(
-            ['email' => 'operator@dantzystore.test'],
+            ['email' => $operatorEmail],
             [
                 'name' => 'Operator Toko',
-                'password' => Hash::make('password'),
+                'password' => Hash::make($operatorPassword),
                 'role' => 'operator',
                 'tier' => 'public',
                 'balance' => 0,
@@ -47,7 +55,7 @@ class DatabaseSeeder extends Seeder
             ['email' => 'member@dantzystore.test'],
             [
                 'name' => 'Reseller Demo',
-                'password' => Hash::make('password'),
+                'password' => Hash::make($memberPassword),
                 'role' => 'member',
                 'tier' => 'reseller',
                 'balance' => 500000,

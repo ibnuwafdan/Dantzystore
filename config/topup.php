@@ -14,13 +14,13 @@ return [
 
     'payment' => [
         'driver' => env('PAYMENT_DRIVER', 'sandbox'),
-        'callback_secret' => env('PAYMENT_CALLBACK_SECRET', 'demo-payment-secret-key'),
+        'callback_secret' => env('PAYMENT_CALLBACK_SECRET', env('APP_ENV') === 'testing' ? 'testing-payment-secret' : ''),
         'whitelist_ips' => array_filter(explode(',', env('PAYMENT_WHITELIST_IPS', '127.0.0.1,::1'))),
     ],
 
     'supplier' => [
         'driver' => env('SUPPLIER_DRIVER', 'sandbox'),
-        'callback_secret' => env('SUPPLIER_CALLBACK_SECRET', 'demo-supplier-secret-key'),
+        'callback_secret' => env('SUPPLIER_CALLBACK_SECRET', env('APP_ENV') === 'testing' ? 'testing-supplier-secret' : ''),
         'whitelist_ips' => array_filter(explode(',', env('SUPPLIER_WHITELIST_IPS', '127.0.0.1,::1'))),
         'timeout_seconds' => 30,
         'max_retries' => 3,

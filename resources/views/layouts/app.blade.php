@@ -173,12 +173,11 @@
                 </div>
 
                 <div>
-                    <h3 class="text-sm font-bold mb-3">Dukungan &amp; Akses</h3>
+                    <h3 class="text-sm font-bold mb-3">Dukungan &amp; Legalitas</h3>
                     <ul class="space-y-2 text-sm text-[var(--text-muted)]">
                         <li><a href="{{ route('info.kontak') }}" class="hover:text-amber-700 dark:hover:text-yellow-400 transition">Hubungi Kami</a></li>
                         <li><a href="{{ route('info.terms') }}" class="hover:text-amber-700 dark:hover:text-yellow-400 transition">Syarat &amp; Ketentuan</a></li>
                         <li><a href="{{ route('info.privacy') }}" class="hover:text-amber-700 dark:hover:text-yellow-400 transition">Kebijakan Privasi</a></li>
-                        <li><a href="{{ route('admin.dashboard') }}" class="hover:text-amber-700 dark:hover:text-yellow-400 transition">Portal Admin</a></li>
                     </ul>
                 </div>
             </div>
